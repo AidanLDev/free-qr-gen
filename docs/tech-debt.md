@@ -26,6 +26,8 @@ The newsletter subscribe route was removed (commit `b0e4ba0`), but these remain:
 
 ## CI and tooling
 
+- **Renovate doesn't run.** `renovate.json` is set up, but the Renovate GitHub App isn't installed and there's no self-hosted Renovate workflow, so dependencies only get updated by hand. Install the [Renovate app](https://github.com/apps/renovate) on the repo, or add a workflow like the one in the Portfolio repo (it needs a `RENOVATE_TOKEN` secret).
+- **CI hard-codes its tool versions.** `ci.yml` and `deploy.yml` set Node `22` and pnpm `8` inline. If Renovate updates `packageManager` in `package.json`, CI won't follow. Read them from `.nvmrc` (`node-version-file`) and `packageManager` (drop `version:` from `pnpm/action-setup`) instead.
 - **pnpm 8** is pinned. pnpm 8 is end-of-life.
 - **`.eslintrc.json`** sits next to `eslint.config.mjs`. ESLint 9 ignores the old format, so it can probably be deleted.
 - **The definition of done lives in two places**, `docs/dod.md` and the checklist in `.github/PULL_REQUEST_TEMPLATE.md`, which have to be kept in sync by hand.

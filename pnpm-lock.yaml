@@ -123,10 +123,10 @@ devDependencies:
     specifier: ^8.5.31
     version: 8.5.31
   prettier:
-    specifier: ^3.9.10
+    specifier: 3.9.10
     version: 3.9.10
   prettier-plugin-tailwindcss:
-    specifier: ^0.7.4
+    specifier: 0.7.4
     version: 0.7.4(prettier@3.9.10)
   tailwindcss:
     specifier: ^3.4.19

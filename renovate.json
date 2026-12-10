@@ -3,18 +3,28 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
   "schedule": ["* 0-5 * * 1,4"],
+  "labels": ["dependencies"],
   "rangeStrategy": "bump",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* 0-5 * * 1"]
   },
   "packageRules": [
     {
-      "description": "Group all non-major npm updates into a single PR",
+      "description": "Group all non-major npm updates into a single PR, so they never conflict over pnpm-lock.yaml",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch"
+    },
+    {
+      "description": "Prettier and its Tailwind plugin can change output in any release. Keep them pinned and in their own PR, so a formatting change fails only that PR instead of blocking every other update",
+      "matchPackageNames": ["prettier", "prettier-plugin-tailwindcss"],
+      "rangeStrategy": "pin",
+      "groupName": "prettier",
+      "groupSlug": "prettier"
     },
     {
       "description": "Keep @types/node in line with the Node 22 runtime used in CI",

@@ -87,6 +87,18 @@ Then go through the [definition of done](dod.md). The pull request template has 
 
 If you add, remove or upgrade a dependency, commit the updated `pnpm-lock.yaml`. CI and deploy both install with `--frozen-lockfile`, so a lockfile that's out of date fails the PR.
 
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com/) is configured in `renovate.json`, but nothing runs it yet. See [tech debt](tech-debt.md#ci-and-tooling). Once it runs, it works like this:
+
+- **Schedule:** new update PRs open early on Monday and Thursday mornings (UK time). Lockfile maintenance runs on Mondays.
+- **3-day wait:** a release must be 3 days old before Renovate suggests it. This skips releases that get pulled or quickly patched.
+- **Grouping:** all minor and patch npm updates come as one PR, so they don't conflict over `pnpm-lock.yaml`. Majors come one PR each, because they can need code changes.
+- **Prettier gets its own PR.** `prettier` and `prettier-plugin-tailwindcss` can change their output in any release, so they're pinned to exact versions. A new version that reformats files then fails only its own PR, not every other update. To accept it, check out the branch, run `pnpm format` and push.
+- **`@types/node` stays below 23** to match Node 22 in CI.
+
+Renovate PRs go through the same CI as any other PR. A human still merges them, because a merge to `main` deploys.
+
 ## Working with Claude Code
 
 `.claude/settings.json` holds shared permission rules for Claude Code agents working in this repo:
