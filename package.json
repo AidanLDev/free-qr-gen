@@ -69,10 +69,13 @@
     "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
   },
   "pnpm": {
+    "onlyBuiltDependencies": [
+      "@sentry/cli"
+    ],
     "overrides": {
       "@types/react": "19.2.4",
       "@types/react-dom": "19.2.3"
     }
   },
-  "packageManager": "pnpm@8.15.9"
+  "packageManager": "pnpm@10.34.10"
 }
