@@ -27,7 +27,7 @@
     "breakpoint-hooks": "^1.0.2",
     "date-fns": "^4.4.0",
     "next": "^16.4.6",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.0.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-color": "^2.19.3",
