@@ -5,10 +5,13 @@ on:
     branches: [main]
 
 jobs:
-  deploy:
-    name: Deploy
+  test:
+    name: Unit & E2E tests
     runs-on: ubuntu-latest
-    environment: production
+    timeout-minutes: 20
+    # Same Playwright image as ci.yml; see the note there
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,11 +21,9 @@ jobs:
         with:
           node-version: '22'
 
-      # Same pnpm version as ci.yml, so CI installs dependencies exactly as the deploy will
+      # Installs the pnpm version in package.json's packageManager field, the same as ci.yml
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 8
+        uses: pnpm/action-setup@v4
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -30,11 +31,34 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Check Playwright browsers
+        run: pnpm exec playwright install chromium
 
       - name: Run E2E tests
         run: pnpm run test:e2e
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    environment: production
+    needs: test
+    # Longer than the test jobs: stopping an SST deploy part-way can leave its state locked
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Installs the pnpm version in package.json's packageManager field, the same as ci.yml
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2

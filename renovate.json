@@ -14,6 +14,11 @@
     "enabled": true,
     "schedule": ["* 0-5 * * 1"]
   },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "addLabels": ["security"]
+  },
+  "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
       "description": "Group all non-major npm updates into a single PR, so they never conflict over pnpm-lock.yaml",
@@ -38,6 +43,12 @@
       "description": "Group GitHub Actions updates together",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
+    },
+    {
+      "description": "Update the Playwright container image in ci.yml and deploy.yml together with @playwright/test, so the browsers in the image always match the test runner",
+      "matchPackageNames": ["@playwright/test", "playwright", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright",
+      "groupSlug": "playwright"
     },
     {
       "description": "Hold pnpm majors until CI reads the version from packageManager: ci.yml and deploy.yml install pnpm 8, which can't read a newer lockfile, so the PR could never pass",
