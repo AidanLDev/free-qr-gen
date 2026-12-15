@@ -7,6 +7,9 @@
   "rangeStrategy": "bump",
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* 0-5 * * 1"]
@@ -35,6 +38,12 @@
       "description": "Group GitHub Actions updates together",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
+    },
+    {
+      "description": "Hold pnpm majors until CI reads the version from packageManager: ci.yml and deploy.yml install pnpm 8, which can't read a newer lockfile, so the PR could never pass",
+      "matchPackageNames": ["pnpm"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
