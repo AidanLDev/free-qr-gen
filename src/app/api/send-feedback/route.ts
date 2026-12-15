@@ -17,7 +17,7 @@ async function handler(req: NextRequest) {
     tls: {
       rejectUnauthorized: false,
     },
-  } as nodemailer.TransportOptions)
+  })
   try {
     await transporter.sendMail({
       from: '"FreeQRGen.net" <dev@aidanlowson.com>',
