@@ -51,7 +51,7 @@
       "groupSlug": "playwright"
     },
     {
-      "description": "Hold pnpm majors until CI reads the version from packageManager: ci.yml and deploy.yml install pnpm 8, which can't read a newer lockfile, so the PR could never pass",
+      "description": "Hold pnpm majors: a new major can change the lockfile format and which dependency build scripts run, so upgrade it by hand (pnpm 10 needed a two-step lockfile conversion and an onlyBuiltDependencies list)",
       "matchPackageNames": ["pnpm"],
       "matchUpdateTypes": ["major"],
       "enabled": false
