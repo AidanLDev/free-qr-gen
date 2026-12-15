@@ -89,7 +89,7 @@ If you add, remove or upgrade a dependency, commit the updated `pnpm-lock.yaml`.
 
 ## Dependency updates
 
-[Renovate](https://docs.renovatebot.com/) is configured in `renovate.json`, but nothing runs it yet. See [tech debt](tech-debt.md#ci-and-tooling). Once it runs, it works like this:
+[Renovate](https://docs.renovatebot.com/) runs as a GitHub App and reads `renovate.json`. Open updates are listed in the "Dependency Dashboard" issue.
 
 - **Schedule:** new update PRs open early on Monday and Thursday mornings (UK time). Lockfile maintenance runs on Mondays.
 - **3-day wait:** a release must be 3 days old before Renovate suggests it. This skips releases that get pulled or quickly patched.
@@ -97,7 +97,10 @@ If you add, remove or upgrade a dependency, commit the updated `pnpm-lock.yaml`.
 - **Prettier gets its own PR.** `prettier` and `prettier-plugin-tailwindcss` can change their output in any release, so they're pinned to exact versions. A new version that reformats files then fails only its own PR, not every other update. To accept it, check out the branch, run `pnpm format` and push.
 - **`@types/node` stays below 23** to match Node 22 in CI.
 
-Renovate PRs go through the same CI as any other PR. A human still merges them, because a merge to `main` deploys.
+**Renovate PRs merge themselves**, majors included, once the required `Lint, test & build` check passes. That check runs the unit and E2E tests, and the deploy runs them again before deploying, so a broken update fails before it reaches production. This is the one exception to "a human merges": it covers Renovate's own dependency PRs only.
+
+- **pnpm majors are held back** until CI reads the pnpm version from `packageManager` (see [tech debt](tech-debt.md#ci-and-tooling)).
+- If an update PR fails CI, it stays open until it's fixed. Check the Dependency Dashboard now and then.
 
 ## Working with Claude Code
 
