@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.24.0'
 
       # Installs the pnpm version in package.json's packageManager field, the same as ci.yml
       - name: Setup pnpm
@@ -56,7 +56,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.24.0'
 
       # Installs the pnpm version in package.json's packageManager field, the same as ci.yml
       - name: Setup pnpm
