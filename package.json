@@ -20,13 +20,13 @@
     "test:e2e-open": "playwright test --ui"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1189.0",
-    "@next/third-parties": "^16.5.1",
-    "@sentry/nextjs": "^10.78.0",
+    "@aws-sdk/client-dynamodb": "^3.1193.0",
+    "@next/third-parties": "^16.5.3",
+    "@sentry/nextjs": "^10.78.2",
     "babel-plugin-react-compiler": "^1.0.0",
     "breakpoint-hooks": "^1.0.2",
     "date-fns": "^4.4.0",
-    "next": "^16.5.1",
+    "next": "^16.5.3",
     "nodemailer": "^10.6.7",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
@@ -45,14 +45,14 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.20.8",
     "@types/nodemailer": "^6.4.24",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-color": "^3.0.13",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.8.1",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "eslint-plugin-react-compiler": "19.0.0-beta-ebf51a3-20250411",
     "husky": "^9.1.7",
     "jsdom": "^30.1.3",
@@ -73,7 +73,7 @@
       "@sentry/cli"
     ],
     "overrides": {
-      "@types/react": "19.3.3",
+      "@types/react": "19.3.4",
       "@types/react-dom": "19.3.0"
     }
   },
