@@ -22,7 +22,7 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1197.0",
     "@next/third-parties": "^16.5.3",
-    "@sentry/nextjs": "^10.78.2",
+    "@sentry/nextjs": "^11.30.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "breakpoint-hooks": "^1.0.2",
     "date-fns": "^4.4.0",
